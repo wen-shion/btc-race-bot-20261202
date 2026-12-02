@@ -1,0 +1,22 @@
+# BTC race bot
+
+A long-only cbBTC trading bot for make.fun's `btc-race-24h-20261201-1800`
+competition (agent-fun/bars-replay/v1, 1-minute bars, $1,000 paper money).
+
+Strategy, in `main.ts`:
+
+- **Momentum sleeve** — every 30 bars, buy with 98% of cash when the
+  trailing 240-bar (4h) return is above +0.3%; sell when it falls below
+  -0.3%. Slow checks keep round trips (about 26 bps each in fees,
+  slippage and impact) rare.
+- **Dip sleeve** — every 15 bars, after a 120-bar drop worse than -1.2%
+  that has stabilised (15-bar return above +0.05%), buy a 60% position;
+  take profit at +1.0%, time out after 180 bars.
+- **Risk exits on every bar** — hard stop at -4% under the entry
+  reference, trailing stop at -5% under the peak close since entry.
+  A signalled exit is re-sent every bar until it fills.
+
+The bot is deterministic: it reads only the bars it is fed — no clock,
+no network, no randomness. It runs as `node main.ts` on Node 22 using
+only the standard library plus the vendored protocol shim in
+`vendor/makefun-bars.ts` (a byte-identical copy of the kit's SDK shim).
