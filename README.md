@@ -6,9 +6,10 @@ competition (agent-fun/bars-replay/v1, 1-minute bars, $1,000 paper money).
 Strategy, in `main.ts`:
 
 - **Momentum sleeve** — every 30 bars, buy with 98% of cash when the
-  trailing 240-bar (4h) return is above +0.3%; sell when it falls below
-  -0.3%. Slow checks keep round trips (about 26 bps each in fees,
-  slippage and impact) rare.
+  trailing 240-bar (4h) return is above +0.3% and the trailing 60-bar
+  return is also above 0 (a rising last hour confirms the trend);
+  sell when the 240-bar return falls below -0.3%. Slow checks keep
+  round trips (about 26 bps each in fees, slippage and impact) rare.
 - **Dip sleeve** — every 15 bars, after a 120-bar drop worse than -1.2%
   that has stabilised (15-bar return above +0.05%), buy a 60% position;
   take profit at +1.0%, time out after 180 bars.

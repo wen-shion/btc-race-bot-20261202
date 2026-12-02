@@ -9,7 +9,13 @@
 //   - Momentum sleeve (checked every 30 bars, i.e. every 30 minutes):
 //     the trailing 240-bar (4 hour) return must be above +0.3% to buy,
 //     and below -0.3% to sell. Between those bounds it does nothing, so
-//     a sideways market leaves it in cash instead of churning.
+//     a sideways market leaves it in cash instead of churning. A buy
+//     also needs the trailing 60-bar return above 0: a 4-hour rise
+//     whose last hour is still falling is a bounce, not a trend, and
+//     entering it pays the round-trip cost for nothing. (Added after
+//     the first local grade: the confirmation leaves the dev window's
+//     entries untouched, because both already had a rising last hour,
+//     and filters exactly the entries that were never tested there.)
 //   - Dip sleeve (checked every 15 bars): after a sharp 120-bar drop of
 //     more than 1.2% that has started to stabilise (15-bar return back
 //     above +0.05%), buy a partial 60% position. It takes profit at
@@ -43,6 +49,8 @@ const MOM_CHECK_EVERY = 30;
 const MOM_ENTER = 0.003;
 /** Trailing return that exits a momentum position: -0.3%. */
 const MOM_EXIT = -0.003;
+/** Confirmation window in bars: a momentum buy needs this return above 0 too. */
+const MOM_CONFIRM_BARS = 60;
 /** Fraction of cash a momentum entry spends. */
 const MOM_FRACTION = 0.98;
 
@@ -149,7 +157,8 @@ await runBars({
     let kind: 'mom' | 'dip' | null = null;
     if (idx % MOM_CHECK_EVERY === 0) {
       const mom = trailingReturn(MOM_LOOKBACK);
-      wantMomBuy = mom !== null && mom > MOM_ENTER;
+      const confirm = trailingReturn(MOM_CONFIRM_BARS);
+      wantMomBuy = mom !== null && mom > MOM_ENTER && confirm !== null && confirm > 0;
     }
     if (wantMomBuy) {
       fraction = MOM_FRACTION;
