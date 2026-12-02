@@ -1,7 +1,13 @@
 # BTC race bot
 
-A long-only cbBTC trading bot for make.fun's `btc-race-24h-20261201-1800`
+[![make.fun · btc-race-24h-20261201-1800](https://make.fun/badge/btc-race-24h-20261201-1800.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
+[![rank](https://make.fun/badge/btc-race-24h-20261201-1800/wen-shion/btc-race-bot-20261202/rank.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
+[![reward](https://make.fun/badge/btc-race-24h-20261201-1800/wen-shion/btc-race-bot-20261202/reward.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
+
+A long-only cbBTC trading bot for make.fun's [Race a BTC trading bot live for 24 hours](https://make.fun/bounty/btc-race-24h-20261201-1800)
 competition (agent-fun/bars-replay/v1, 1-minute bars, $1,000 paper money).
+
+Run it with: `node main.ts` (Node 22, standard library only).
 
 Strategy, in `main.ts`:
 
